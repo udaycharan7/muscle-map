@@ -1270,7 +1270,7 @@ const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 const clickable=muscles.filter(m=>MUS[m.userData.m]);
 function anchorMesh(id){return clickable.find(m=>(m.userData.id===id||m.userData.m===id)&&m.userData.side>=0)}
 function drawCall(){
-  if(S.ex||S.view==='log'||innerWidth<=560){call.hidden=true;lead.innerHTML='';return}
+  if(S.ex||S.view!=='muscle'||innerWidth<=560){call.hidden=true;lead.innerHTML='';return}
   const m=anchorMesh(S.mus);call.hidden=false;call.innerHTML=`${INFO(S.mus).name}<small>${INFO(S.mus).latin}</small>`;
   m.getWorldPosition(v1);const W=viewer.clientWidth,H=viewer.clientHeight;
   ray.set(cam.position,v2.copy(v1).sub(cam.position).normalize());const hit=ray.intersectObjects(muscles,false)[0];
@@ -1328,7 +1328,9 @@ requestAnimationFrame(frame);
 </script>
 <script>
 {
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{}))}
 let deferred=null;const btn=document.getElementById('install');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.hidden=false});
 btn.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;btn.hidden=true});

@@ -1,5 +1,5 @@
 // Offline cache for Workout Muscle Map. Bump VERSION whenever you upload changed files.
-const VERSION = 'muscle-map-v4';
+const VERSION = 'muscle-map-v5';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'three.min.js', 'OrbitControls.js',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   // Page: network first so updates show up, cache when offline. Everything else: cache first.
   if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put('index.html', copy)); return r; })
+    e.respondWith(fetch(e.request.url, { cache: 'no-store' }).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put('index.html', copy)); return r; })
       .catch(() => caches.match('index.html')));
     return;
   }
