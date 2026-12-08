@@ -1,5 +1,5 @@
 // Offline cache for Workout Muscle Map. Bump VERSION whenever you upload changed files.
-const VERSION = 'muscle-map-v7';
+const VERSION = 'muscle-map-v8';
 const FILES = [
   './', 'index.html', 'foods.json', 'manifest.webmanifest', 'three.min.js', 'OrbitControls.js',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
