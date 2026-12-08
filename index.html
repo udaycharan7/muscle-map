@@ -44,7 +44,7 @@ button:focus-visible{outline:2px solid var(--car);outline-offset:2px}
 </style>
 <header class="top">
   <div><h1>Workout Muscle Map</h1><p>Tap any muscle on the figure, or pick one from the list, to see what trains it. Choose an exercise to watch the figure perform it. Drag to rotate, scroll or pinch to zoom.</p></div>
-  <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="inst" id="install" type="button" hidden>Install app</button><button class="mylog" id="mylog" type="button" aria-pressed="false">My log</button><button class="mylog" id="food" type="button" aria-pressed="false">Nutrition</button><span class="pilot" id="count"></span></span>
+  <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="inst" id="install" type="button" hidden>Install app</button><button class="mylog" id="plans" type="button" aria-pressed="false">Plans</button><button class="mylog" id="mylog" type="button" aria-pressed="false">My log</button><button class="mylog" id="food" type="button" aria-pressed="false">Nutrition</button><span class="pilot" id="count"></span></span>
 </header>
 
 <style>
@@ -239,6 +239,28 @@ button:focus-visible{outline:2px solid var(--car);outline-offset:2px}
 .foods th,.foods td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
 .foods td.n,.foods th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fine{font-size:13px;color:var(--mute);margin-top:14px}
+
+.plans{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}
+.plans button{display:grid;gap:3px;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;font-size:14px}
+.plans button:hover{border-color:var(--ink)}
+.plans .nm{font-size:17px;font-weight:600}.plans .nm b{font-weight:500;color:var(--car);font-size:14px;margin-left:6px}
+.plans .sub{color:var(--mute);font-size:13px}.plans .why{font-size:14px;line-height:1.45}
+.pday{margin:14px 0}.pday h3{margin:0 0 6px}.pday ol{margin:0;padding-left:20px}.pday li{padding:5px 0;font-size:14px}.pday li span,.pday li small{color:var(--mute)}.pday li small{display:block;font-size:12px}
+.exlink{border:0;background:none;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;min-height:auto}
+.bigbtn{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--car);color:#fff;font-weight:600;font-size:16px;margin:12px 0 4px}
+.ghost{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:600;padding:8px 14px}
+.row2{display:flex;gap:8px;align-items:center}.row2 .bigbtn{flex:1;margin:0}.row2 .ghost{flex:1}
+.plist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.plist li+li{border-top:1px solid var(--line)}
+.plist button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;border:0;background:var(--bg);padding:12px 14px;font-size:14px}
+.plist button:hover{background:var(--soft)}
+.plist .nm{font-weight:600;font-size:15px}.plist .tg{grid-column:1;font-variant-numeric:tabular-nums}.plist .sub{grid-column:1;color:var(--mute);font-size:12px}
+.plist .ck{grid-column:2;grid-row:1/5;align-self:center;font-variant-numeric:tabular-nums;font-weight:600;min-width:42px;text-align:center;padding:6px 8px;border-radius:99px;background:var(--soft);font-size:13px}
+.plist li.done .ck{background:#1f9d55;color:#fff}.plist li.done .nm{text-decoration:line-through;text-decoration-color:var(--mute)}
+.pnext h3 span{font-weight:500}
+.pweek{margin:16px 0;font-size:14px}.pweek summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.pweek p{margin:6px 0;color:var(--mute)}.pweek b{color:var(--ink)}
+.phist{list-style:none;padding:0;margin:0;font-size:14px}.phist li{padding:6px 0;border-bottom:1px solid var(--line)}
+.plantg{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14px}.plantg b{font-variant-numeric:tabular-nums}
 .ftabs{margin:0 0 6px}
 .dnav{display:flex;align-items:center;gap:8px;margin:12px 0}
 .dnav button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:18px}
@@ -860,8 +882,9 @@ function focusTxt(e,mid){const hs=(MUS[mid]&&MUS[mid].heads)||[];const f=e.focus
 function picker(){const cur=parentOf(S.mus);return '<div class="pick">'+GROUPS.map(([g,ids])=>`<div class="grp"><span>${g}</span><div class="chips">${ids.map(k=>`<button type="button" data-mus="${k}" aria-pressed="${S.view==='muscle'&&cur===k}">${MUS[k].short}</button>`).join('')}</div></div>`).join('')+'</div>'}
 function subChips(){const m=parentOf(S.mus),hs=MUS[m].heads;if(!hs)return '';return `<div class="subs" role="group" aria-label="Parts of the ${MUS[m].name.toLowerCase()}"><button type="button" data-mus="${m}" aria-pressed="${S.mus===m}">Whole ${MUS[m].short.toLowerCase()}</button>${hs.map(h=>`<button type="button" data-mus="${h}" aria-pressed="${S.mus===h}">${HEAD[h].name}</button>`).join('')}</div>`}
 function renderPanel(){
-  $('#mylog').setAttribute('aria-pressed',S.view==='log'&&!S.ex);$('#food').setAttribute('aria-pressed',S.view==='food'&&!S.ex);
+  $('#mylog').setAttribute('aria-pressed',S.view==='log'&&!S.ex);$('#food').setAttribute('aria-pressed',S.view==='food'&&!S.ex);$('#plans').setAttribute('aria-pressed',S.view==='plans'&&!S.ex);
   if(S.ex)return renderEx();
+  if(S.view==='plans')return renderPlans();
   if(S.view==='log')return renderLog();
   if(S.view==='food')return renderFood();
   const m=INFO(S.mus),pm=parentOf(S.mus),all=exFor(S.mus),list=all.filter(([e])=>passF(e)),hd=HEAD[S.mus];
@@ -880,7 +903,8 @@ function renderEx(){
   const day=setsOf(e.id).filter(s=>s.date===S.date).sort((a,b)=>a.t-b.t);
   const lastS=setsOf(e.id).sort((a,b)=>b.t-a.t)[0];
   const mts=metrics(e),mk=S.metric[e.id]&&mts.find(m=>m[0]===S.metric[e.id])?S.metric[e.id]:mts[0][0];
-  const back=S.view==='log'?'← My log':`← All ${INFO(S.mus).name.toLowerCase()} exercises`;
+  const ptg=S.view==='plans'?planTargetFor(e.id):null;
+  const back=S.view==='plans'?'← Today’s workout':S.view==='log'?'← My log':`← All ${INFO(S.mus).name.toLowerCase()} exercises`;
   let pb='';
   if(ss.length){const all=setsOf(e.id);
     pb=bw?`<div><dt>${tm?'Longest hold':'Most reps in a set'}</dt><dd>${Math.max(...all.map(s=>s.r))}${tm?' s':''}</dd></div><div><dt>Sessions</dt><dd>${ss.length}</dd></div>`
@@ -888,10 +912,10 @@ function renderEx(){
   panel.innerHTML=`<button class="back" type="button" data-backto="1">${back}</button><h2>${e.name}</h2>
   <section class="logbox">
     <div class="lbh"><h3>Log a set</h3><div class="unit" role="group" aria-label="Units"><button type="button" data-unit="kg" aria-pressed="${LOG.unit==='kg'}">kg</button><button type="button" data-unit="lb" aria-pressed="${LOG.unit==='lb'}">lb</button></div></div>
-    <p class="last">${prev?`Last time · ${dLong(prev.date)}: <b>${prev.sets.map(s=>setTxt(e,s)).join(', ')}</b><br>Next: try <b>${suggestion(e,prev)}</b>`:`Suggested: ${e.sets}. Log your first set below.`}</p>
+    ${ptg?`<p class="plantg">Plan target: <b>${ptg.txt}</b>${ptg.sub?`<br><small>${ptg.sub}</small>`:''}</p>`:''}<p class="last">${prev?`Last time · ${dLong(prev.date)}: <b>${prev.sets.map(s=>setTxt(e,s)).join(', ')}</b><br>Next: try <b>${suggestion(e,prev)}</b>`:`Suggested: ${e.sets}. Log your first set below.`}</p>
     <form class="lf" id="logf" autocomplete="off">
-      <label>${bw?'Added weight':'Weight'} (${LOG.unit})<input id="lw" type="number" inputmode="decimal" step="any" min="0" placeholder="${bw?'0':''}" value="${lastS&&(lastS.w||!bw)?fw(lastS.w):''}"></label>
-      <label>${tm?'Seconds':'Reps'}<input id="lr" type="number" inputmode="numeric" step="1" min="1" required value="${lastS?lastS.r:''}"></label>
+      <label>${bw?'Added weight':'Weight'} (${LOG.unit})<input id="lw" type="number" inputmode="decimal" step="any" min="0" placeholder="${bw?'0':''}" value="${ptg&&ptg.w!=null&&!day.length?fw(ptg.w):lastS&&(lastS.w||!bw)?fw(lastS.w):''}"></label>
+      <label>${tm?'Seconds':'Reps'}<input id="lr" type="number" inputmode="numeric" step="1" min="1" required value="${ptg&&ptg.lo&&!day.length?ptg.hi:lastS?lastS.r:''}"></label>
       <label class="dt">Date<input id="ld" type="date" max="${today()}" value="${S.date}"></label>
       <button class="add" type="submit">Add set</button>
     </form>
@@ -1117,6 +1141,168 @@ async function lookup(code){const msg=$('#scanMsg');scanUI().hidden=false;$('#sc
   catch(e){msg.textContent='Couldn’t reach Open Food Facts. Check your internet connection and try again.'}}
 function useScanned(f){FD.sel=f;FD.custom=false;renderRes();const b=$('#fRes');if(b)b.scrollIntoView({behavior:'smooth',block:'nearest'})}
 window.__lookup=lookup;
+/* ---------- Workout plans ---------- */
+const SRC={
+ acsm:['ACSM Position Stand 2026 (resistance training, healthy adults)','https://acsm.org/resistance-training-guidelines-update-2026/'],
+ freq:['Schoenfeld et al. 2016, training frequency meta-analysis','https://pubmed.ncbi.nlm.nih.gov/27102172/'],
+ vol:['Schoenfeld et al. 2017, weekly volume meta-analysis','https://pubmed.ncbi.nlm.nih.gov/27433992/'],
+ gz:['GZCLP by Cody LeFever (r/gzcl)','https://www.reddit.com/r/gzcl/'],
+ w531:['Jim Wendler, 5/3/1 (book series)','https://www.jimwendler.com/'],
+ rr:['r/bodyweightfitness Recommended Routine','https://www.reddit.com/r/bodyweightfitness/wiki/kb/recommended_routine/'],
+ lp:['Classic novice linear progression (Bill Starr 5×5 tradition)','https://liftvault.com/programs/strength/']};
+const EQ=[['gym','Gym'],['db','Dumbbells'],['home','Home, no equipment']];
+const GOALS=[['all','All goals'],['muscle','Build muscle'],['strength','Strength'],['power','Powerlifting']];
+const GOALTXT={muscle:'Build muscle',strength:'Strength',power:'Powerlifting'};
+// item: 'exid SxLO-HI' (dp), 'exid SxLO-HIs' (timed), 'exid 5x5 lp', 'exid T1|T2|T3', 'exid 531', 'exid FSL', chain: '~push 3x5-8'
+const CHAINS={
+ push:{name:'Push-up ladder',steps:[['incline-pushup',8,15],['pushup',5,12],['decline-pushup',5,12],['diamond-pushup',5,12]]},
+ pull:{name:'Pull-up ladder',steps:[['dead-hang',20,45],['chinup',3,8],['pullup',5,10]],alt:'No bar? Do supermen (3 × 10–15) and buy a doorway bar when you can — pulling is the hard part to train at home.'},
+ dip:{name:'Dip ladder',steps:[['diamond-pushup',6,12],['dips',5,10]],alt:'Dips need two sturdy chairs or parallel bars.'},
+ legs:{name:'Single-leg squat ladder',steps:[['split-squat',8,15],['bulgarian',6,12],['cossack',6,10]]},
+ hinge:{name:'Hip hinge ladder',steps:[['bridge',10,20],['nordic',3,6]]}};
+const PLANS=[
+ {id:'fb3',name:'Full body',days3:'3 days',dpw:3,equip:'gym',goal:'muscle',level:'Beginner',src:['acsm','freq','vol'],
+  why:'Every muscle twice or more a week, about 10 hard sets each — the dose the 2026 ACSM review and Schoenfeld’s meta-analyses point to. Best first plan.',
+  days:[['Day A','squat 3x6-10','bench 3x6-10','cable-row 3x8-12','rdl 3x8-12','lat-raise 3x12-20','plank 2x30-60s'],
+        ['Day B','leg-press 3x8-12','machine-press 3x8-12','pulldown 3x8-12','db-press 2x8-12','leg-curl 3x10-15','curl 2x10-15','pushdown 2x10-15'],
+        ['Day C','bulgarian 3x8-12','incline 3x8-12','db-row 3x8-12','hip-thrust 3x8-12','face-pull 2x12-20','calf-raise 3x10-15']]},
+ {id:'ul4',name:'Upper / Lower',days3:'4 days',dpw:4,equip:'gym',goal:'muscle',level:'Intermediate',src:['freq','vol','acsm'],
+  why:'Each muscle twice a week with more sets per session than full body. A good next step after 6–12 months of training.',
+  days:[['Upper A','bench 3x6-10','bb-row 3x6-10','db-press 3x8-12','pulldown 3x8-12','lat-raise 3x12-20','skull-crusher 2x10-15','incline-curl 2x10-15'],
+        ['Lower A','squat 3x6-10','rdl 3x8-12','leg-ext 2x10-15','seated-leg-curl 3x10-15','calf-raise 3x10-15','cable-crunch 2x10-15'],
+        ['Upper B','incline 3x8-12','pullup 3x6-10','machine-press 2x10-15','cable-row 3x8-12','cable-lat-raise 3x12-20','oh-ext 2x10-15','hammer 2x10-15'],
+        ['Lower B','deadlift 3x4-6','leg-press 3x10-15','bulgarian 2x8-12','leg-curl 3x10-15','seated-calf 3x12-20','leg-raise 2x10-15']]},
+ {id:'ppl6',name:'Push / Pull / Legs',days3:'6 days',dpw:6,equip:'gym',goal:'muscle',level:'Advanced',src:['vol','freq'],
+  why:'High weekly volume (12–20 sets per muscle) for experienced lifters who can recover from training six days. Run it 3 days a week if you are short on time — each muscle is then trained once a week.',
+  days:[['Push A','bench 4x5-8','db-press 3x8-12','incline 3x8-12','lat-raise 3x12-20','pushdown 3x10-15','oh-ext 2x10-15'],
+        ['Pull A','deadlift 3x4-6','pullup 3x6-10','cable-row 3x8-12','face-pull 3x12-20','curl 3x8-12','hammer 2x10-15'],
+        ['Legs A','squat 4x5-8','rdl 3x8-12','leg-press 3x10-15','leg-curl 3x10-15','calf-raise 4x10-15'],
+        ['Push B','machine-ohp 3x6-10','incline 3x8-12','cable-cross 3x10-15','cable-lat-raise 3x12-20','skull-crusher 3x10-15','dips 2x6-12'],
+        ['Pull B','bb-row 3x6-10','pulldown 3x8-12','db-row 3x8-12','rev-pec-deck 3x12-20','incline-curl 3x10-15','preacher-curl 2x10-15'],
+        ['Legs B','front-squat 3x6-10','hip-thrust 3x8-12','bulgarian 3x8-12','seated-leg-curl 3x10-15','leg-ext 3x10-15','seated-calf 3x12-20']]},
+ {id:'lp5',name:'Linear 5×5 strength',days3:'3 days',dpw:3,equip:'gym',goal:'strength',level:'Beginner',src:['lp','acsm'],
+  why:'Alternate two short workouts and add weight every session while you can. The fastest way for a new lifter to get strong on the big barbell lifts.',
+  days:[['Workout A','squat 5x5 lp','bench 5x5 lp','bb-row 5x5 lp','plank 2x30-60s'],
+        ['Workout B','squat 5x5 lp','db-press 3x8 lp','deadlift 1x5 lp','pullup 3x5-8']]},
+ {id:'gzclp',name:'GZCLP',days3:'4 days',dpw:4,equip:'gym',goal:'strength',level:'Beginner → intermediate',src:['gz'],
+  why:'Three tiers each day: a heavy main lift (T1, 5×3), a volume lift (T2, 3×10) and light accessories (T3, 3×15+). When you stall, the reps drop instead of the weight, so progress lasts months longer than simple 5×5. Dumbbell press stands in for the barbell overhead press.',
+  days:[['Day 1','squat T1','bench T2','pulldown T3','leg-raise 3x10-15'],
+        ['Day 2','db-press T1','deadlift T2','db-row T3','cable-crunch 3x10-15'],
+        ['Day 3','bench T1','squat T2','pulldown T3','face-pull 3x12-20'],
+        ['Day 4','deadlift T1','db-press T2','db-row T3','curl 3x10-15']]},
+ {id:'w531',name:'5/3/1 powerlifting',days3:'4 days',dpw:4,equip:'gym',goal:'power',level:'Intermediate',src:['w531'],
+  why:'Jim Wendler’s 4-week wave on squat, bench and deadlift: sets of 5, then 3, then 5/3/1, then a deload. Weights are percentages of a training max (90% of your 1RM), with First Set Last 5×5 for volume. Your training max goes up after each cycle. Close-grip bench replaces the overhead press to suit powerlifting.',
+  days:[['Squat day','squat 531','squat FSL','leg-curl 3x10-15','cable-crunch 3x10-15'],
+        ['Bench day','bench 531','bench FSL','db-row 4x8-12','pushdown 3x10-15'],
+        ['Deadlift day','deadlift 531','deadlift FSL3','back-ext 3x10-15','leg-raise 3x10-15'],
+        ['Press day','close-grip-bench 531','close-grip-bench FSL','pullup 4x5-10','face-pull 3x12-20']]},
+ {id:'dbfb3',name:'Dumbbell full body',days3:'3 days',dpw:3,equip:'db',goal:'muscle',level:'Beginner',src:['acsm','freq'],
+  why:'Only dumbbells and a bench (the floor works for presses). The ACSM review found home and non-gym training gives clear gains in strength and size.',
+  days:[['Day A','goblet-squat 3x8-15','incline 3x8-12','db-row 3x8-12','rdl 3x8-12','lat-raise 3x12-20','curl 2x10-15'],
+        ['Day B','bulgarian 3x8-12','db-press 3x8-12','rev-fly 3x12-20','step-up 2x10-12','oh-ext 2x10-15','russian 2x10-20'],
+        ['Day C','sumo 3x8-15','db-fly 3x10-15','db-row 3x8-12','bridge 3x10-20','arnold 3x8-12','hammer 2x10-15']]},
+ {id:'dbul4',name:'Dumbbell upper / lower',days3:'4 days',dpw:4,equip:'db',goal:'muscle',level:'Intermediate',src:['freq','vol'],
+  why:'More sets per muscle than the 3-day plan, still dumbbells only. When reps get easy, use slower lowering or single-arm or single-leg versions to keep it hard.',
+  days:[['Upper A','incline 3x8-12','db-row 3x8-12','db-press 3x8-12','rev-fly 3x12-20','lat-raise 3x12-20','curl 2x10-15','oh-ext 2x10-15'],
+        ['Lower A','goblet-squat 3x8-15','rdl 3x8-12','split-squat 2x8-12','calf-raise 3x10-20','crunch 2x10-20'],
+        ['Upper B','db-fly 3x10-15','db-row 3x8-12','arnold 3x8-12','pushup 2x8-20','lat-raise 3x12-20','hammer 2x10-15','diamond-pushup 2x8-15'],
+        ['Lower B','bulgarian 3x8-12','sumo 3x8-15','step-up 2x10-12','bridge 3x10-20','calf-raise 3x10-20','russian 2x10-20']]},
+ {id:'bwrr',name:'Bodyweight full body',days3:'3 days',dpw:3,equip:'home',goal:'muscle',level:'Beginner',src:['rr','acsm'],
+  why:'Modelled on the r/bodyweightfitness Recommended Routine: the same full-body session three times a week, done in pairs. Use the hardest step of each ladder you can do for 3 sets of 5–8; when you hit the top of the range on every set, the app moves you up a step. A doorway pull-up bar helps a lot.',
+  days:[['Session','~pull 3x5-8','~legs 3x5-8','~dip 3x5-8','~hinge 3x5-8','~push 3x5-8','superman 3x8-12','plank 3x30-60s','side-plank 2x20-45s']]},
+ {id:'bwul4',name:'Bodyweight upper / lower',days3:'4 days',dpw:4,equip:'home',goal:'muscle',level:'Intermediate',src:['rr','vol'],
+  why:'More sets than the full-body routine, still no equipment beyond an optional pull-up bar and two chairs.',
+  days:[['Upper A','~pull 4x5-10','~push 4x5-12','~dip 3x5-12','superman 3x10-15','plank 3x30-60s'],
+        ['Lower A','~legs 4x8-15','~hinge 3x8-15','calf-raise 4x10-20','leg-raise 3x8-15'],
+        ['Upper B','~push 4x5-12','~pull 4x5-10','~dip 3x5-12','superman 3x10-15','side-plank 3x20-45s'],
+        ['Lower B','~legs 4x8-15','~hinge 3x8-15','calf-raise 4x10-20','reverse-crunch 3x10-15']]}];
+const PLM=Object.fromEntries(PLANS.map(p=>[p.id,p]));
+const LOWER=new Set(['squat','deadlift','leg-press','rdl','hip-thrust','front-squat','good-morning','sumo','goblet-squat']);
+const GZ1=[[5,3],[6,2],[10,1]],GZ2=[[3,10],[3,8],[3,6]];
+const WAVE=[[[.65,5],[.75,5],[.85,'5+']],[[.70,3],[.80,3],[.90,'3+']],[[.75,5],[.85,3],[.95,'1+']],[[.40,5],[.50,5],[.60,5]]];
+const WKN=['5s week','3s week','5/3/1 week','Deload week'];
+function parseItem(s){const [a,b]=s.split(' ');
+  if(a[0]==='~'){const ch=a.slice(1),m=b.match(/(\d+)x(\d+)-(\d+)/);return {key:'c:'+ch,chain:ch,sets:+m[1],lo:+m[2],hi:+m[3],t:'bw'}}
+  if(b==='T1'||b==='T2'||b==='T3')return {key:a+':'+b,ex:a,t:b};
+  if(b==='531')return {key:a+':tm',ex:a,t:'531'};
+  if(b==='FSL'||b==='FSL3')return {key:a+':tm',ex:a,t:'fsl',sets:b==='FSL3'?3:5};
+  const lp=s.endsWith(' lp'),m=b.match(/(\d+)x(\d+)(?:-(\d+))?(s?)/);
+  return {key:a+(lp?':lp':''),ex:a,t:lp?'lp':'dp',sets:+m[1],lo:+m[2],hi:+(m[3]||m[2]),sec:!!m[4]}}
+const P=()=>LOG.plan&&PLM[LOG.plan.id]?LOG.plan:null;
+const inc=ex=>LOWER.has(ex)?5:2.5;
+const rnd=kg=>{const st=LOG.unit==='kg'?2.5:5/KL;return Math.max(0,Math.round(kg/st)*st)};
+function stOf(k){const p=P();return p.st[k]||(p.st[k]={})}
+function lastSession(ex,before){const ss=sessions(ex);return [...ss].reverse().find(x=>!before||x.date<before)}
+function chainStep(it){const c=CHAINS[it.chain],lv=Math.min(stOf(it.key).lvl||0,c.steps.length-1),[ex,lo,hi]=c.steps[lv];return {ex,lo:it.lo&&lv>0?Math.max(it.lo,lo):lo,hi:lv>0?Math.max(it.hi,hi):hi,lv,c}}
+function itemEx(it){return it.t==='bw'?chainStep(it).ex:it.ex}
+function cycleWeek(){const p=P(),pl=PLM[p.id];return Math.floor(p.n/pl.days.length)%4}
+// target: {sets:[{w,r,amrap}], label}
+function target(it){const p=P(),ex=itemEx(it),e=EXM[ex],bw=isBW(e)||/^Bodyweight/.test(e.equip),tm=isTimed(e),u=tm?' s':'';
+  if(it.t==='bw'){const s=chainStep(it),st=isTimed(EXM[s.ex])?' s':'';return {n:it.sets,txt:`${it.sets} × ${s.lo}–${s.hi}${st}`,w:null,step:`${s.c.name} · step ${s.lv+1} of ${s.c.steps.length}`,alt:s.c.alt||null,lo:s.lo,hi:s.hi}}
+  if(it.t==='531'||it.t==='fsl'){const tmx=stOf(it.key).tm,wk=cycleWeek(),W=WAVE[wk];
+    if(it.t==='fsl'){if(wk===3)return {n:0,txt:'Skip this week (deload)',w:null};const w=tmx?rnd(tmx*W[0][0]):null;return {n:it.sets,txt:`${it.sets} × 5${w?' @ '+fw(w)+' '+LOG.unit:''}`,w,lo:5,hi:5,sub:'First Set Last: repeat the first working weight'}}
+    return {n:3,txt:W.map(([pc,r])=>`${r}${tmx?' @ '+fw(rnd(tmx*pc)):''}`).join(', ')+(tmx?' '+LOG.unit:''),w:tmx?rnd(tmx*W[2][0]):null,sets:W.map(([pc,r])=>({w:tmx?rnd(tmx*pc):null,r:parseInt(r),amrap:/\+/.test(r)})),sub:WKN[wk]+(wk<3?' · last set: as many good reps as you can':'')+(tmx?` · training max ${fw(tmx)} ${LOG.unit}`:'')}}
+  if(/^T/.test(it.t)){const st=stOf(it.key),stg=st.stage||0;let n,r,amrap=it.t!=='T2';
+    if(it.t==='T1')[n,r]=GZ1[stg];else if(it.t==='T2')[n,r]=GZ2[stg];else{n=3;r=15}
+    const w=st.w!=null?st.w:null;return {n,txt:`${n} × ${r}${amrap?'+':''}${w!=null?' @ '+fw(w)+' '+LOG.unit:''}`,w,lo:r,hi:r,sub:{T1:'Tier 1 · heavy · last set: as many reps as you can',T2:'Tier 2 · volume',T3:'Tier 3 · light · add weight when the last set reaches 25 reps'}[it.t]+(w==null?' · first time: pick a weight you could lift for '+(r+2)+' reps':'')}}
+  if(it.t==='lp'){const st=stOf(it.key);let w=st.w;if(w==null){const ls=lastSession(ex);w=ls?ls.top:null}
+    return {n:it.sets,txt:`${it.sets} × ${it.lo}${w!=null?' @ '+fw(w)+' '+LOG.unit:''}`,w,lo:it.lo,hi:it.lo,sub:w==null?'First time: start light — an empty bar or a weight that feels easy for 5':'Add weight next time if you get every rep'}}
+  // double progression
+  const ls=lastSession(ex,today());let w=null,sub='';
+  if(!bw&&ls){const top=ls.top,good=ls.sets.filter(s=>s.w>=top-1e-6);w=top;if(good.length>=it.sets&&good.every(s=>s.r>=it.hi)){w=rnd(top+inc(ex));sub=`You hit ${it.hi} on every set last time — go up`}else sub='Same weight; aim for more reps than last time'}
+  else if(!bw)sub=`Pick a weight you can lift for about ${it.hi} reps with 1–3 left in the tank`;
+  else if(ls&&ls.sets.length>=it.sets&&ls.sets.every(s=>s.r>=it.hi))sub=tm?'Easy now — hold longer or make it harder':'Top of the range — add weight (backpack) or slow the lowering';
+  return {n:it.sets,txt:`${it.sets} × ${it.lo===it.hi?it.lo:it.lo+'–'+it.hi}${u}${w!=null?' @ '+fw(w)+' '+LOG.unit:''}`,w,lo:it.lo,hi:it.hi,sub}}
+function daySets(ex,d){return setsOf(ex).filter(s=>s.date===d)}
+function finishDay(){const p=P(),pl=PLM[p.id],di=p.n%pl.days.length,d=today(),notes=[];
+  pl.days[di].slice(1).map(parseItem).forEach(it=>{const ex=itemEx(it),ss=daySets(ex,d),tg=target(it);if(!ss.length)return;const st=stOf(it.key),top=Math.max(...ss.map(s=>s.w)),n=EXM[ex].name;
+    if(it.t==='bw'){if(ss.length>=it.sets&&ss.every(s=>s.r>=tg.hi)){const c=CHAINS[it.chain];if((st.lvl||0)<c.steps.length-1){st.lvl=(st.lvl||0)+1;notes.push(`${n}: level up to ${EXM[c.steps[st.lvl][0]].name}`)}}}
+    else if(it.t==='lp'){const w=st.w!=null?st.w:top,ok=ss.filter(s=>s.w>=w-1e-6&&s.r>=it.lo).length>=it.sets;if(ok){st.w=rnd(Math.max(w,top)+inc(ex));st.fail=0;notes.push(`${n}: next ${fw(st.w)} ${LOG.unit}`)}else{st.fail=(st.fail||0)+1;st.w=w;if(st.fail>=3){st.w=rnd(w*.9);st.fail=0;notes.push(`${n}: missed 3 times — dropping 10% to ${fw(st.w)} ${LOG.unit}`)}else notes.push(`${n}: repeat ${fw(w)} ${LOG.unit}`)}}
+    else if(/^T/.test(it.t)){const w=st.w!=null?st.w:top;if(st.w==null){st.w=top}
+      const ok=ss.filter(s=>s.w>=w-1e-6&&s.r>=tg.lo).length>=tg.n;
+      if(it.t==='T3'){const last=ss[ss.length-1];if(last.r>=25){st.w=rnd(w+2.5);notes.push(`${n}: 25+ reps — next ${fw(st.w)} ${LOG.unit}`)}}
+      else if(ok){st.w=rnd(Math.max(w,top)+(it.t==='T1'?inc(ex):inc(ex)/2));notes.push(`${n}: next ${fw(st.w)} ${LOG.unit}`)}
+      else{st.stage=(st.stage||0)+1;if(st.stage>2){st.stage=0;st.w=rnd(w*(it.t==='T1'?.85:.9));notes.push(`${n}: reset to ${it.t==='T1'?'5×3':'3×10'} at ${fw(st.w)} ${LOG.unit}`)}else notes.push(`${n}: stalled — moving to ${(it.t==='T1'?GZ1:GZ2)[st.stage].join('×')}`)}}});
+  p.hist.push({date:d,day:pl.days[di][0],n:p.n});p.n++;
+  if(pl.days.some(dd=>dd.some(s=>/ 531$/.test(s)))&&p.n%(pl.days.length*4)===0){Object.entries(p.st).forEach(([k,v])=>{if(k.endsWith(':tm')&&v.tm){v.tm=rnd(v.tm+inc(k.split(':')[0]));}});notes.push('New cycle — training maxes went up')}
+  save();return notes}
+function weeklySets(pl){const c={},f=pl.dpw/pl.days.length;pl.days.forEach(d=>d.slice(1).forEach(s=>{const it=parseItem(s),ex=it.t==='bw'?CHAINS[it.chain].steps[1]?CHAINS[it.chain].steps[1][0]:CHAINS[it.chain].steps[0][0]:it.ex,e=EXM[ex];if(!e)return;
+  const n=it.t==='531'?3:it.t==='T1'?5:it.t==='T2'||it.t==='T3'?3:it.sets||3;const seen=new Set();e.p.forEach(m=>{m=parentOf(m);if(!seen.has(m)&&MUS[m]){seen.add(m);c[m]=(c[m]||0)+n*f}});e.s.forEach(m=>{m=parentOf(m);if(!seen.has(m)&&MUS[m]){seen.add(m);c[m]=(c[m]||0)+n*f/2}})}));
+  return Object.entries(c).sort((a,b)=>b[1]-a[1])}
+const PS={eq:null,goal:'all',open:null,setup:null};
+function e1best(ex){const ss=sessions(ex);return ss.length?Math.max(...ss.slice(-6).map(x=>x.best1)):0}
+function planCard(pl){return `<li><button type="button" data-plan="${pl.id}"><span class="nm">${pl.name} <b>${pl.days3}</b></span><span class="sub">${GOALTXT[pl.goal]} · ${pl.level}</span><span class="why">${pl.why.split('. ')[0]}.</span></button></li>`}
+function planDetail(pl){const ws=weeklySets(pl);
+  return `<button class="back" type="button" data-plback="1">← All plans</button><h2>${pl.name}</h2><p class="latin">${pl.days3} a week · ${GOALTXT[pl.goal]} · ${pl.level} · ${EQ.find(e=>e[0]===pl.equip)[1]}</p><p class="does">${pl.why}</p>
+  ${pl.days.map(d=>`<section class="pday"><h3>${d[0]}</h3><ol>${d.slice(1).map(s=>{const it=parseItem(s);if(it.t==='bw'){const c=CHAINS[it.chain];return `<li><b>${c.name}</b> ${it.sets} sets <small>${c.steps.map(st=>EXM[st[0]].name).join(' → ')}</small></li>`}
+    const n=EXM[it.ex].name,sch={T1:'5×3+ (tier 1)',T2:'3×10 (tier 2)',T3:'3×15+ (tier 3)','531':'5/3/1 waves',fsl:it.sets+'×5 FSL'}[it.t]||`${it.sets}×${it.lo===it.hi?it.lo:it.lo+'–'+it.hi}${it.sec?' s':''}`;return `<li><button type="button" class="exlink" data-ex="${it.ex}">${n}</button> <span>${sch}</span></li>`}).join('')}</ol></section>`).join('')}
+  <p class="fine"><b>Hard sets per muscle per week</b> (assisting muscles count half): ${ws.slice(0,9).map(([m,v])=>`${MUS[m].short} ${Math.round(v)}`).join(' · ')}</p>
+  <p class="fine">Sources: ${pl.src.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join('; ')}.</p>
+  ${PS.setup===pl.id?setupForm(pl):`<button type="button" class="bigbtn" data-plstart="${pl.id}">${P()&&P().id===pl.id?'Restart this plan':'Start this plan'}</button>${P()&&P().id!==pl.id?`<p class="fine">This replaces your current plan (${PLM[P().id].name}). Your logged sets stay.</p>`:''}`}`}
+function setupForm(pl){const lifts=[...new Set(pl.days.flatMap(d=>d.slice(1)).filter(s=>/ 531$/.test(s)).map(s=>s.split(' ')[0]))];
+  return `<form class="addf" id="tmf"><h4>Your training maxes</h4><p class="fine" style="margin:0">Enter your 1-rep max (or a recent heavy single). The plan uses 90% of it. Filled in from your log where it can estimate one.</p><div class="fgrid">${lifts.map(l=>{const b=e1best(l);return `<label>${EXM[l].name} 1RM (${LOG.unit})<input name="${l}" type="number" inputmode="decimal" step="any" min="1" required value="${b?num(toU(b)):''}"></label>`}).join('')}</div><div class="row"><button type="button" data-fcancelpl="1">Cancel</button><button class="pri">Start plan</button></div></form>`}
+function startPlan(id,tms){LOG.plan={id,start:today(),n:0,st:{},hist:[]};if(tms)Object.entries(tms).forEach(([ex,v])=>{LOG.plan.st[ex+':tm']={tm:rnd(v*.9)}});PS.open=null;PS.setup=null;save();renderPanel();toast(PLM[id].name+' started')}
+function todayView(){const p=P(),pl=PLM[p.id],di=p.n%pl.days.length,day=pl.days[di],wk=Math.floor(p.n/pl.dpw)+1,doneToday=p.hist.length&&p.hist[p.hist.length-1].date===today();
+  const items=day.slice(1).map(parseItem),used={};let cnt=0;
+  const rows=items.map(it=>{const ex=itemEx(it),e=EXM[ex],tg=target(it),tot=daySets(ex,today()).length,dn=Math.max(0,tot-(used[ex]||0));used[ex]=(used[ex]||0)+Math.min(dn,tg.n||0);if(tg.n&&dn>=tg.n)cnt++;
+    return `<li class="${tg.n&&dn>=tg.n?'done':''}"><button type="button" data-ex="${ex}"><span class="nm">${e.name}</span><span class="tg">${tg.txt}</span>${tg.step?`<span class="sub">${tg.step}</span>`:''}${tg.sub?`<span class="sub">${tg.sub}</span>`:''}${tg.alt?`<span class="sub">${tg.alt}</span>`:''}<span class="ck" aria-label="${dn} of ${tg.n} sets logged">${tg.n?`${Math.min(dn,tg.n)}/${tg.n}`:'–'}</span></button></li>`}).join('');
+  return `<h2>${pl.name}</h2><p class="latin">Week ${wk} · workout ${p.n+1}${/531/.test(day.join(' '))?' · '+WKN[cycleWeek()]:''}</p>
+   ${doneToday?`<p class="ok">Done for today: ${esc(p.hist[p.hist.length-1].day)}. Next up is below — rest a day if you need to.</p>`:''}
+   <div class="pnext"><h3>${doneToday?'Next':'Today'}: ${day[0]} <span>${cnt}/${items.length} exercises done</span></h3><ul class="plist">${rows}</ul></div>
+   <p class="fine" style="margin-top:8px">Tap an exercise to watch it and log your sets. When you finish, tap Finish workout and the plan sets your next weights.</p>
+   <div class="row2"><button type="button" class="bigbtn" data-plfinish="1">Finish workout</button><button type="button" class="ghost" data-plskip="1">Skip this day</button></div>
+   <details class="pweek"><summary>Whole plan (${pl.days.length} workouts, ${pl.days3}/week)</summary>${pl.days.map((d,i)=>`<p><b>${i===di?'▸ ':''}${d[0]}</b> — ${d.slice(1).map(s=>{const it=parseItem(s);return it.t==='bw'?CHAINS[it.chain].name:EXM[it.ex].name}).join(', ')}</p>`).join('')}</details>
+   ${p.hist.length?`<h3>History <span>${p.hist.length} workout${p.hist.length===1?'':'s'}</span></h3><ul class="phist">${p.hist.slice(-6).reverse().map(h=>`<li>${dLong(h.date)} · ${esc(h.day)}</li>`).join('')}</ul>`:''}
+   <div class="row2" style="margin-top:14px"><button type="button" class="ghost" data-plbrowse="1">Change plan</button><button type="button" class="ghost" data-plstop="1">Stop plan</button></div>`}
+function renderPlans(){if(PS.open)return void(panel.innerHTML=planDetail(PLM[PS.open]));
+  if(P()&&!PS.browse)return void(panel.innerHTML=todayView());
+  const eq=PS.eq||'gym',list=PLANS.filter(p=>p.equip===eq&&(PS.goal==='all'||p.goal===PS.goal));
+  panel.innerHTML=`${P()?'<button class="back" type="button" data-plbrowse="0">← Today’s workout</button>':''}<h2>Workout plans</h2><p class="does">Pick what you train with and your goal. Follow the plan, log your sets, and it sets your next weights.</p>
+   <div class="flab">Equipment</div><div class="filt" role="group" aria-label="Equipment">${EQ.map(([k,l])=>`<button type="button" data-pleq="${k}" aria-pressed="${eq===k}">${l}</button>`).join('')}</div>
+   <div class="flab">Goal</div><div class="filt" role="group" aria-label="Goal">${GOALS.map(([k,l])=>`<button type="button" data-plgoal="${k}" aria-pressed="${PS.goal===k}">${l}</button>`).join('')}</div>
+   ${list.length?`<ul class="plans">${list.map(planCard).join('')}</ul>`:`<p class="empty">No ${GOALTXT[PS.goal].toLowerCase()} plan for this equipment. ${PS.goal==='muscle'?'':'Strength and powerlifting plans need a barbell — see the Gym tab.'}</p>`}
+   <p class="fine">Plans follow the 2026 ACSM resistance-training review: train each muscle at least twice a week, about 10 or more hard sets per muscle per week for size, and heavier loads (around 80% of your max) for strength. Consistency matters more than the exact plan.</p>`}
+function planTargetFor(ex){const p=P();if(!p)return null;const pl=PLM[p.id],day=pl.days[p.n%pl.days.length];for(const s of day.slice(1)){const it=parseItem(s);if(itemEx(it)===ex)return target(it)}return null}
 function renderFood(){if(!FD.tab)FD.tab=LOG.food.length?'diary':'targets';
   const tabs=`<div class="seg2 ftabs" role="tablist" aria-label="Nutrition">${[['targets','Targets'],['diary','Food diary']].map(([k,l])=>`<button type="button" role="tab" data-ftab="${k}" aria-pressed="${FD.tab===k}" aria-selected="${FD.tab===k}">${l}</button>`).join('')}</div>`;
   if(FD.tab==='diary'){panel.innerHTML=tabs+'<h2 style="margin-top:14px">Food diary</h2>'+diaryView();renderRes()}else{panel.innerHTML=tabs+foodForm().replace('<h2>','<h2 style="margin-top:14px">');foodOut()}}
@@ -1127,6 +1313,16 @@ panel.addEventListener('input',ev=>{if(S.view!=='food'||S.ex)return;const t=ev.t
 panel.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.mus){S.view='muscle';selectMus(b.dataset.mus)}
+  else if(b.dataset.pleq){PS.eq=b.dataset.pleq;renderPanel()}
+  else if(b.dataset.plgoal){PS.goal=b.dataset.plgoal;renderPanel()}
+  else if(b.dataset.plan){PS.open=b.dataset.plan;PS.setup=null;renderPanel();panel.scrollTop=0}
+  else if(b.dataset.plback){PS.open=null;PS.setup=null;renderPanel()}
+  else if(b.dataset.plstart){const pl=PLM[b.dataset.plstart];if(pl.days.some(d=>d.some(x=>/ 531$/.test(x)))){PS.setup=pl.id;renderPanel();const f=$('#tmf');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})}else{PS.browse=false;startPlan(pl.id)}}
+  else if(b.dataset.fcancelpl){PS.setup=null;renderPanel()}
+  else if(b.dataset.plfinish){const p=P(),pl=PLM[p.id],day=pl.days[p.n%pl.days.length],any=day.slice(1).map(parseItem).some(it=>daySets(itemEx(it),today()).length);if(!any){toast('Log at least one set first, or tap Skip this day');return}const notes=finishDay();renderPanel();toast(notes.length?notes.slice(0,2).join(' · '):'Workout saved. Nice work!');panel.scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(b.dataset.plskip){const p=P();p.n++;save();renderPanel();toast('Skipped. Moved to the next workout')}
+  else if(b.dataset.plbrowse){PS.browse=b.dataset.plbrowse==='1';PS.eq=PS.eq||(P()?PLM[P().id].equip:'gym');renderPanel()}
+  else if(b.dataset.plstop){const old=LOG.plan;LOG.plan=null;save();PS.browse=false;renderPanel();toast('Plan stopped. Your logged sets are kept')}
   else if(b.dataset.ftab){FD.tab=b.dataset.ftab;FD.sel=null;FD.custom=false;renderPanel()}
   else if(b.dataset.fday){const n=addDays(FD.date,+b.dataset.fday);FD.date=n>today()?today():n;FD.sel=null;renderPanel()}
   else if(b.dataset.pick)pickFood(b.dataset.pick,b.dataset.psrc);
@@ -1149,10 +1345,11 @@ panel.addEventListener('click',ev=>{
   else if(b.dataset.filt){S.filter=b.dataset.filt;renderPanel()}
   else if(b.dataset.metric){S.metric[S.ex.id]=b.dataset.metric;renderPanel()}
   else if(b.dataset.del){const i=LOG.sets.findIndex(s=>s.id===b.dataset.del);if(i>-1){undoSet=LOG.sets.splice(i,1)[0];save();renderPanel();toast('Set deleted',true)}}
-  else if(b.dataset.export){const blob=new Blob([JSON.stringify({app:'muscle-map',v:1,exported:new Date().toISOString(),sets:LOG.sets,unit:LOG.unit,prof:LOG.prof,bw:LOG.bw,food:LOG.food,cfood:LOG.cfood},null,1)],{type:'application/json'});
+  else if(b.dataset.export){const blob=new Blob([JSON.stringify({app:'muscle-map',v:1,exported:new Date().toISOString(),sets:LOG.sets,unit:LOG.unit,prof:LOG.prof,bw:LOG.bw,food:LOG.food,cfood:LOG.cfood,plan:LOG.plan||null},null,1)],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='muscle-map-log-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Backup saved to your downloads')}
 });
 panel.addEventListener('submit',ev=>{
+  if(ev.target.id==='tmf'){ev.preventDefault();const t={};let ok=true;new FormData(ev.target).forEach((v,k)=>{const n=parseFloat(v);if(!(n>0))ok=false;t[k]=fromU(n)});if(!ok){toast('Enter a 1RM for each lift');return}PS.browse=false;startPlan(PS.setup,t);return}
   if(ev.target.id!=='logf')return;ev.preventDefault();
   const e=S.ex,w=parseFloat($('#lw').value||'0'),r=parseInt($('#lr').value,10),d=$('#ld').value||today();
   if(!(r>0)||w<0||!isFinite(w)){toast('Enter '+(isTimed(e)?'seconds':'reps')+' first');return}
@@ -1167,10 +1364,12 @@ panel.addEventListener('change',ev=>{
     const hb=new Set(LOG.bw.map(x=>x.date));(j.bw||[]).forEach(x=>{if(x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&isFinite(x.kg)&&x.kg>20&&x.kg<400&&!hb.has(x.date)){LOG.bw.push({id:String(x.id||x.date).slice(0,40),date:x.date,kg:+x.kg});hb.add(x.date)}});
     const hf=new Set(LOG.food.map(x=>x.id));(j.food||[]).forEach(x=>{if(x&&typeof x.id==='string'&&!hf.has(x.id)&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&typeof x.name==='string'&&isFinite(x.kcal)&&'blsd'.includes(x.meal)&&x.meal.length===1){LOG.food.push({id:x.id.slice(0,40),date:x.date,meal:x.meal,name:x.name.slice(0,120),amt:String(x.amt||'').slice(0,40),g:+x.g||0,kcal:+x.kcal,p:+x.p||0,c:+x.c||0,fat:+x.fat||0,f100:x.f100&&typeof x.f100==='object'?x.f100:null});hf.add(x.id)}});
     const hc=new Set(LOG.cfood.map(x=>x.n));(j.cfood||[]).forEach(x=>{if(x&&typeof x.n==='string'&&!hc.has(x.n)&&isFinite(x.k)){LOG.cfood.push({n:x.n.slice(0,80),k:+x.k,p:+x.p||0,c:+x.c||0,f:+x.f||0,u:String(x.u||'serving').slice(0,30),g:+x.g||100});hc.add(x.n)}});
+    if(!LOG.plan&&j.plan&&typeof j.plan==='object'&&PLM[j.plan.id]&&Number.isInteger(j.plan.n)&&j.plan.st&&typeof j.plan.st==='object'&&Array.isArray(j.plan.hist))LOG.plan={id:j.plan.id,start:String(j.plan.start||today()).slice(0,10),n:j.plan.n,st:j.plan.st,hist:j.plan.hist.slice(-500)};
     save();renderPanel();toast(n+' set'+(n===1?'':'s')+' imported')}).catch(()=>toast('That file is not a Muscle Map backup'))}
 });
 $('#toastUndo').addEventListener('click',()=>{if(undoSet){LOG.sets.push(undoSet);undoSet=null;save();renderPanel()}if(undoFood){LOG.food.push(undoFood);undoFood=null;save();renderPanel()}$('#toast').hidden=true});
 $('#food').addEventListener('click',()=>{const on=!(S.view==='food'&&!S.ex);S.view=on?'food':'muscle';if(S.ex)stopEx(true);renderPanel();if(window.__onView)window.__onView();if(on&&innerWidth<900)panel.scrollIntoView({behavior:'smooth',block:'start'})});
+$('#plans').addEventListener('click',()=>{const on=!(S.view==='plans'&&!S.ex);S.view=on?'plans':'muscle';PS.open=null;PS.browse=false;if(S.ex)stopEx(true);renderPanel();if(window.__onView)window.__onView();if(on&&innerWidth<900)panel.scrollIntoView({behavior:'smooth',block:'start'})});
 $('#mylog').addEventListener('click',()=>{const on=!(S.view==='log'&&!S.ex);S.view=on?'log':'muscle';if(S.ex)stopEx(true);renderPanel();if(window.__onView)window.__onView()});
 document.getElementById('count').textContent=Object.keys(MUS).length+' muscles · '+Object.keys(HEAD).length+' parts · '+EX.length+' exercises';
 let selectMus=id=>{S.mus=id;renderPanel()},startEx=()=>{},stopEx=()=>{};
