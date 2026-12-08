@@ -1349,7 +1349,7 @@ function renderProfile(){const P=LOG.prof,since=addDays(today(),-6),wk=new Set(L
    <li>${inst==='yes'?'<button type="button" data-install="1">Install app on this phone<span>Add to home screen ›</span></button>':`<div>Install app<span>${inst==='installed'?'Installed':'Use Chrome ⋮ menu → Install app'}</span></div>`}</li></ul>
   <h3>Backup</h3><p class="fine" style="margin:0 0 8px">Everything is stored only on this phone. Export a backup now and then; import it on a new phone.</p>
   <ul class="prow"><li><button type="button" data-export="1">Export backup<span>Downloads a .json file ›</span></button></li><li><label>Import backup<span>Choose file ›</span><input type="file" id="imp" accept=".json,application/json"></label></li></ul>
-  <p class="fine">Workout Muscle Map · version 9 · works offline. Food data: Indian Nutrient Databank (INDB) and Open Food Facts. Training guidance: ACSM 2026 resistance-training position stand.</p>`}
+  <p class="fine">Workout Muscle Map · version 10 · works offline. Food data: Indian Nutrient Databank (INDB) and Open Food Facts. Training guidance: ACSM 2026 resistance-training position stand.</p>`}
 const P0=()=>LOG.plan&&PLM[LOG.plan.id]?LOG.plan:null;
 function setView(v){if(S.ex)stopEx(true);S.view=v;if(v==='plans'){PS.open=null;PS.browse=false}renderPanel();if(window.__onView)window.__onView();
   if(innerWidth<900)scrollTo({top:0});else if(v!=='muscle')panel.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -1495,7 +1495,7 @@ function arm(s){
   mus(sh,'biceps-long',[.016*s,-.15,.034],[.024,.105,.032],null,s);mus(sh,'biceps-short',[-.016*s,-.15,.034],[.024,.1,.032],null,s);mus(sh,'brachialis',[.03*s,-.215,.008],[.02,.055,.024],null,s);
   mus(sh,'triceps-long',[-.017*s,-.13,-.036],[.025,.12,.03],null,s);mus(sh,'triceps-lateral',[.019*s,-.12,-.032],[.024,.1,.03],null,s);mus(sh,'triceps-medial',[0,-.235,-.03],[.026,.045,.022],null,s);
   const ctr={'front-delt':Math.PI/2,'side-delt':s>0?Math.PI:0,'rear-delt':Math.PI*1.5};
-  deltIds.forEach(id=>{const g=new THREE.SphereGeometry(.066,22,16,ctr[id]-Math.PI/4+.03,Math.PI/2-.06,0,2.45);const m=new THREE.Mesh(g,mMat(CTX));m.position.y=-.03;m.scale.set(1,1.5,1);m.userData={id,base:CTX,side:s};sh.add(m);muscles.push(m)});
+  deltIds.forEach(id=>{const g=new THREE.SphereGeometry(.066,22,16,ctr[id]-Math.PI/4+.03,Math.PI/2-.06,0,2.45);const m=new THREE.Mesh(g,mMat(CTX));m.position.y=-.03;m.scale.set(1,1.5,1);m.userData={id,m:parentOf(id),base:CTX,side:s};sh.add(m);muscles.push(m)});
   const el=grp(sh,0,-.29,0);seg3(el,[.012*s,0,0],[.012*s,-.26,0],.011);seg3(el,[-.01*s,0,.008],[-.01*s,-.26,.008],.011);
   mus(el,'brachioradialis',[.02*s,-.055,.012],[.022,.065,.024],null,s);mus(el,'forearm-flexors',[-.01*s,-.105,.02],[.026,.085,.022],null,s);mus(el,'forearm-extensors',[.008*s,-.105,-.02],[.028,.085,.022],null,s);
   const wr=grp(el,0,-.265,0);ell(wr,boneM,[0,-.055,0],[.028,.058,.04]);
@@ -1701,6 +1701,7 @@ function drawCall(){
 let down=null;
 function pick(ev){const r=canvas.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
   const h=ray.intersectObjects(muscles,false).find(x=>!S.xray||MUS[x.object.userData.m]);return h&&MUS[h.object.userData.m]?h.object.userData.id:null}
+window.__mmProj=id=>{const m=muscles.find(x=>x.userData.id===id&&x.visible!==false);if(!m)return null;const v=new THREE.Vector3();m.getWorldPosition(v);if(m.geometry.boundingSphere==null)m.geometry.computeBoundingSphere();v.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld);v.project(cam);const r=canvas.getBoundingClientRect();return [r.left+(v.x+1)/2*r.width,r.top+(1-v.y)/2*r.height]};
 canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
 canvas.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const id=pick(e);if(id)selectMus(id)}down=null});
 canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons){tip.hidden=true;return}hover=pick(e);canvas.style.cursor=hover?'pointer':'grab';
