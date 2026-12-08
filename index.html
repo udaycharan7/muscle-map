@@ -131,8 +131,10 @@ button:focus-visible{outline:2px solid var(--car);outline-offset:2px}
 .tag{grid-row:1/3;grid-column:2;font-size:13px;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .tag.p{background:color-mix(in srgb,var(--car) 14%,transparent);color:var(--car)}
 .tag.s{background:color-mix(in srgb,var(--pru) 14%,transparent);color:var(--pru)}
-.back{border:0;background:none;padding:8px 0;margin-bottom:8px;color:var(--mute);font-size:14px;min-height:44px}
-.back:hover{color:var(--ink)}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);padding:8px 16px 8px 12px;margin:2px 0 14px;color:var(--ink);font-size:15px;font-weight:600;min-height:44px;border-radius:99px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.back:hover{border-color:var(--ink)}
+.back:active{transform:scale(.97)}
+#exH{scroll-margin-top:12px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0 4px}
 .facts div{background:var(--bg);padding:10px 12px}
 .facts dt{font-size:13px;color:var(--mute)}
@@ -922,7 +924,7 @@ function renderPanel(){
   const m=INFO(S.mus),pm=parentOf(S.mus),all=exFor(S.mus),list=all.filter(([e])=>passF(e)),hd=HEAD[S.mus];
   const tagTxt={f:'Best for this part',p:hd?'Whole muscle':'Main target',s:'Helps'};
   panel.innerHTML=picker()+subChips()+`${hd?`<p class="crumb">${MUS[pm].name} ›</p>`:''}<h2>${m.name}</h2><p class="latin">${m.latin}</p><p class="does">${m.does}</p>
-  <h3>Exercises <span>${list.length} of ${all.length} · tap to watch and log</span></h3>
+  <h3 id="exH">${m.name} exercises <span>${list.length} of ${all.length} · tap to watch and log</span></h3>
   <div class="filt" role="group" aria-label="Filter exercises">${FILT.map(([k,l])=>`<button type="button" data-filt="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join('')}</div>
   ${list.length?`<ul class="exl">${list.map(([e,r])=>{const n=sessions(e.id).length,ft=hd?'':focusTxt(e,pm);return `<li><button type="button" data-ex="${e.id}"><span class="n">${e.name}</span><span class="m">${e.mech==='C'?'Compound':'Isolation'} · ${KIND[e.kind]}${e.uni?' · one side':''} · ${e.level}${ft?` · <b>${ft}</b>`:''}${n?` · logged ${n}×`:''}</span><span class="tag ${r==='s'?'s':'p'}">${tagTxt[r]}</span></button></li>`}).join('')}</ul>`:`<p class="empty">No ${FILT.find(f=>f[0]===S.filter)[1].toLowerCase()} exercises here. Try another filter.</p>`}
   <p class="note">This week you’ve done ${num(WK[pm]||0)} set${(WK[pm]||0)===1?'':'s'} for the ${MUS[pm].name.toLowerCase()}. Tap My log for the full picture.</p>`;
@@ -1347,7 +1349,7 @@ function renderProfile(){const P=LOG.prof,since=addDays(today(),-6),wk=new Set(L
    <li>${inst==='yes'?'<button type="button" data-install="1">Install app on this phone<span>Add to home screen ›</span></button>':`<div>Install app<span>${inst==='installed'?'Installed':'Use Chrome ⋮ menu → Install app'}</span></div>`}</li></ul>
   <h3>Backup</h3><p class="fine" style="margin:0 0 8px">Everything is stored only on this phone. Export a backup now and then; import it on a new phone.</p>
   <ul class="prow"><li><button type="button" data-export="1">Export backup<span>Downloads a .json file ›</span></button></li><li><label>Import backup<span>Choose file ›</span><input type="file" id="imp" accept=".json,application/json"></label></li></ul>
-  <p class="fine">Workout Muscle Map · version 8 · works offline. Food data: Indian Nutrient Databank (INDB) and Open Food Facts. Training guidance: ACSM 2026 resistance-training position stand.</p>`}
+  <p class="fine">Workout Muscle Map · version 9 · works offline. Food data: Indian Nutrient Databank (INDB) and Open Food Facts. Training guidance: ACSM 2026 resistance-training position stand.</p>`}
 const P0=()=>LOG.plan&&PLM[LOG.plan.id]?LOG.plan:null;
 function setView(v){if(S.ex)stopEx(true);S.view=v;if(v==='plans'){PS.open=null;PS.browse=false}renderPanel();if(window.__onView)window.__onView();
   if(innerWidth<900)scrollTo({top:0});else if(v!=='muscle')panel.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -1709,11 +1711,12 @@ canvas.addEventListener('pointerleave',()=>{hover=null;tip.hidden=true});
 const player=$('#player'),pPlay=$('#pPlay');
 const HV={'triceps-long':'back3','triceps-lateral':'back3','triceps-medial':'back3','biceps-long':'front3','biceps-short':'front3','brachialis':'side','forearm-extensors':'back3','brachioradialis':'side','glute-med':'side','biceps-femoris':'back3','semis':'back','vastus-lateralis':'front3','vastus-medialis':'front','rectus-femoris':'front','traps-upper':'back3','traps-mid':'back','traps-lower':'back','soleus':'back3','gastrocnemius':'back3'};
 const viewFor=id=>VIEWS[HV[id]||MUS[parentOf(id)].view];
-selectMus=function(id){S.mus=id;S.view='muscle';if(S.ex)stopEx(true);renderPanel();flyTo(viewFor(id),4.5);legends()};
+selectMus=function(id,noScroll){S.mus=id;S.view='muscle';if(S.ex)stopEx(true);renderPanel();flyTo(viewFor(id),4.5);legends();if(!noScroll)toExList()};
+function toExList(){requestAnimationFrame(()=>{const h=document.getElementById('exH');if(h)h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})}
 function legends(){$('#wlegend').hidden=!(S.view==='log'&&!S.ex)}
 window.__onView=()=>{legends();if(S.view==='log')flyTo(VIEWS.front3,4.5);else flyTo(viewFor(S.mus),4.5)};
 startEx=function(e){S.ex=e;$('#wlegend').hidden=true;S.t=0;S.playing=true;showProps(e.props);buildCable(e.cable);player.hidden=false;$('#legend').hidden=false;$('#pName').textContent=e.name;setPlay();renderPanel();flyTo(e.cam,e.dist,e.ty??.98);if(innerWidth<900)viewer.scrollIntoView({behavior:'smooth',block:'start'})};
-stopEx=function(quiet){S.ex=null;showProps();buildCable();player.hidden=true;$('#legend').hidden=true;S.date=today();legends();if(!quiet){renderPanel();flyTo(S.view==='log'?VIEWS.front3:viewFor(S.mus),4.5)}};
+stopEx=function(quiet){S.ex=null;showProps();buildCable();player.hidden=true;$('#legend').hidden=true;S.date=today();legends();if(!quiet){renderPanel();flyTo(S.view==='log'?VIEWS.front3:viewFor(S.mus),4.5);if(S.view==='muscle')toExList()}};
 function setPlay(){pPlay.textContent=S.playing?'❚❚':'▶';pPlay.setAttribute('aria-label',S.playing?'Pause':'Play')}
 pPlay.onclick=()=>{S.playing=!S.playing;setPlay()};
 $('#pBack').onclick=()=>stopEx();
@@ -1736,7 +1739,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;let p;
   requestAnimationFrame(frame)}
 if(location.search.includes('debug'))window.__mm={start:id=>startEx(EXM[id]),seekFrac:f=>{S.t=f*S.ex.dur;S.playing=false},ids:EX.map(e=>e.id),snap:()=>{fly=null;const e=S.ex;if(e){const sp=new THREE.Spherical(e.dist||4.5,(90-e.cam[1])*D,e.cam[0]*D);ctl.target.set(0,e.ty??.98,0);cam.position.copy(ctl.target).add(v1.setFromSpherical(sp))}},bar:()=>{const e=S.ex,o=new THREE.Vector3();if(!e||!barPt(e,o))return null;const a=new THREE.Vector3(),b=new THREE.Vector3();LEG[1].an.getWorldPosition(a);LEG[-1].an.getWorldPosition(b);return{bar:+o.z.toFixed(3),mid:+((a.z+b.z)/2+.05).toFixed(3),barY:+o.y.toFixed(3)}}};
 $('#msg').hidden=true;
-selectMus(S.mus);
+selectMus(S.mus,true);
 requestAnimationFrame(frame);
 }
 }
