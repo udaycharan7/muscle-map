@@ -475,6 +475,41 @@ const EX=[
   keys:[{t:0,h:24,e:2,act:.5,ph:'Lower'},{t:.48,h:114,e:115,act:.9,ph:'Pause'},{t:.56,h:114,e:115,act:1,ph:'Press'},{t:1,h:24,e:2,act:.5}],
   cues:['Set the bench to about 30°.','Start with the dumbbells at upper-chest height, palms forward.','Press up and slightly in until your arms are straight.','Lower slowly to a deep stretch.'],
   avoid:['Setting the bench too steep; above 45° it becomes a shoulder press.','Clanking the dumbbells together at the top.','Arching off the bench.'],also:'Puts more of the work on the upper chest than a flat press.'},
+ {id:'db-bench',name:'Dumbbell bench press',equip:'Dumbbells + flat bench',level:'Beginner',sets:'3–4 × 8–12',rest:'90 s–2 min',p:['chest'],s:['front-delt','triceps'],grip:'x',dur:3.4,cam:[16,34],dist:4.4,ty:.62,
+  mode:'fixed',root:[0,.51,0],props:['flat'],base:{bp:-90,tf:0,k:90,ak:0,f:90,tw:-90},
+  keys:[{t:0,h:24,e:2,act:.5,ph:'Lower'},{t:.48,h:114,e:115,act:.9,ph:'Pause'},{t:.56,h:114,e:115,act:1,ph:'Press'},{t:1,h:24,e:2,act:.5}],
+  cues:['Sit with the dumbbells on your thighs, then lie back and bring them to chest height.','Shoulder blades back and down, feet flat.','Press up and slightly in until your arms are straight.','Lower slowly until the handles are level with your chest.'],
+  avoid:['Dropping the elbows far below the bench.','Clanking the dumbbells at the top.','Lifting the hips off the bench.'],also:'Each arm works on its own, so a weaker side can’t hide, and the range of motion is deeper than with a barbell.'},
+ {id:'incline-bench',name:'Incline barbell bench press',equip:'Barbell + incline bench',level:'Intermediate',sets:'3–4 × 6–10',rest:'2–3 min',p:['chest'],s:['front-delt','triceps'],grip:'bar',dur:3.4,cam:[18,22],dist:4.6,ty:.92,
+  mode:'fixed',root:[0,.5,0],props:['incline'],base:{bp:-55,tf:35,k:90,ak:0,f:90,tw:-90},
+  keys:[{t:0,h:24,e:2,act:.5,ph:'Lower'},{t:.48,h:115,e:116,act:.9,ph:'Pause'},{t:.56,h:115,e:116,act:1,ph:'Press'},{t:1,h:24,e:2,act:.5}],
+  cues:['Set the bench to 30–45° and lie with your eyes under the bar.','Grip a little wider than shoulder width, shoulder blades pinched.','Lower the bar to your upper chest, just under the collarbones.','Press straight up to locked arms.'],
+  avoid:['A bench steeper than 45°, which turns it into a shoulder press.','Bouncing the bar off your chest.','Letting the elbows flare to 90°.'],also:'Shifts more of the work to the upper chest and front delts than the flat bench.'},
+ {id:'decline-bench',name:'Decline barbell bench press',equip:'Barbell + decline bench',level:'Intermediate',sets:'3–4 × 6–10',rest:'2–3 min',p:['chest'],s:['triceps','front-delt'],grip:'bar',dur:3.4,cam:[22,24],dist:4.6,ty:.62,
+  mode:'fixed',root:[0,.6,0],props:['decline'],base:{bp:-108,tf:14,k:92,ak:-10,f:90,tw:-90},
+  keys:[{t:0,h:24,e:2,act:.5,ph:'Lower'},{t:.48,h:115,e:116,act:.9,ph:'Pause'},{t:.56,h:115,e:116,act:1,ph:'Press'},{t:1,h:24,e:2,act:.5}],
+  cues:['Hook your legs under the pads with the bench at 15–30° head-down.','Have a spotter hand you the bar, or unrack it carefully.','Lower the bar to your lower chest.','Press up to straight arms.'],
+  avoid:['A steep decline: blood rushes to your head and it gets risky.','Unracking a heavy bar alone without safeties.','Sitting up fast at the end; rest a moment first.'],also:'Works the lower chest a little more and is easier on the shoulders than flat or incline pressing.'},
+ {id:'decline-db',name:'Decline dumbbell press',equip:'Dumbbells + decline bench',level:'Intermediate',sets:'3 × 8–12',rest:'90 s–2 min',p:['chest'],s:['triceps','front-delt'],grip:'x',dur:3.4,cam:[22,24],dist:4.6,ty:.62,
+  mode:'fixed',root:[0,.6,0],props:['decline'],base:{bp:-108,tf:14,k:92,ak:-10,f:90,tw:-90},
+  keys:[{t:0,h:24,e:2,act:.5,ph:'Lower'},{t:.48,h:114,e:115,act:.9,ph:'Pause'},{t:.56,h:114,e:115,act:1,ph:'Press'},{t:1,h:24,e:2,act:.5}],
+  cues:['Hook your legs in, then lie back holding the dumbbells against your chest.','Press up and slightly in over your lower chest.','Lower slowly to a stretch at chest level.','Keep your shoulder blades pinned to the bench.'],
+  avoid:['Going too heavy before you can get the dumbbells into position safely.','Letting the dumbbells drift over your face.','Sitting up quickly at the end.']},
+ {id:'smith-bench',name:'Smith machine bench press',equip:'Smith machine + flat bench',level:'Beginner',sets:'3–4 × 6–12',rest:'2 min',p:['chest'],s:['front-delt','triceps'],grip:'bar',dur:3.4,cam:[16,34],dist:4.4,ty:.62,
+  mode:'fixed',root:[0,.51,0],props:['flat','smith'],base:{bp:-90,tf:0,k:90,ak:0,f:90,tw:-90},
+  keys:[{t:0,f:86,h:24,e:2,act:.5,ph:'Lower'},{t:.48,h:115,e:116,act:.9,ph:'Pause'},{t:.56,h:115,e:116,act:1,ph:'Press'},{t:1,f:86,h:24,e:2,act:.5}],
+  cues:['Place the bench so the bar comes down to your mid chest.','Grip a little wider than shoulders; twist the bar to unhook it.','Lower under control to your chest.','Press up, then twist the hooks back onto the pegs when you finish.'],
+  avoid:['Setting the bench in the wrong place, so the bar hits your neck or belly.','Forgetting to set the safety stops.','Bouncing off the chest.'],also:'The bar runs on fixed rails, so you can push close to failure safely without a spotter. Because it balances the bar for you, it carries over less to a free barbell.'},
+ {id:'smith-incline',name:'Incline Smith machine press',equip:'Smith machine + incline bench',level:'Beginner',sets:'3–4 × 8–12',rest:'2 min',p:['chest'],s:['front-delt','triceps'],grip:'bar',dur:3.4,cam:[18,22],dist:4.6,ty:.92,
+  mode:'fixed',root:[0,.5,0],props:['incline','smithI'],base:{bp:-55,tf:35,k:90,ak:0,f:90,tw:-90},
+  keys:[{t:0,f:110,h:24,e:2,act:.5,ph:'Lower'},{t:.12,f:110,h:46.75,e:30.5,act:.6,ph:'Lower'},{t:.24,f:110,h:69.5,e:59,act:.7,ph:'Lower'},{t:.36,f:107,h:92.25,e:87.5,act:.8,ph:'Lower'},{t:.48,h:115,e:116,act:.9,ph:'Pause'},{t:.56,h:115,e:116,act:1,ph:'Press'},{t:.67,f:107,h:92.25,e:87.5,act:.88,ph:'Press'},{t:.78,f:110,h:69.5,e:59,act:.75,ph:'Press'},{t:.89,f:110,h:46.75,e:30.5,act:.63,ph:'Press'},{t:1,f:110,h:24,e:2,act:.5}],warp:[[0,.48],[.56,1]],
+  cues:['Set the bench to 30° and position it so the bar lands on your upper chest.','Unhook the bar with a small twist.','Lower slowly to just under your collarbones.','Press up to straight arms and re-hook at the end.'],
+  avoid:['Bench too steep (over 45°).','Bench too far forward or back, so the bar path hits your face or belly.','Skipping the safety stops.'],also:'A very popular upper-chest builder: the fixed path lets you focus on the chest and train close to failure safely.'},
+ {id:'smith-decline',name:'Decline Smith machine press',equip:'Smith machine + decline bench',level:'Intermediate',sets:'3 × 8–12',rest:'2 min',p:['chest'],s:['triceps','front-delt'],grip:'bar',dur:3.4,cam:[22,24],dist:4.6,ty:.62,
+  mode:'fixed',root:[0,.6,0],props:['decline','smithD'],base:{bp:-108,tf:14,k:92,ak:-10,f:90,tw:-90},
+  keys:[{t:0,f:76,h:24,e:2,act:.5,ph:'Lower'},{t:.48,h:115,e:116,act:.9,ph:'Pause'},{t:.56,h:115,e:116,act:1,ph:'Press'},{t:1,f:76,h:24,e:2,act:.5}],
+  cues:['Set the decline bench under the bar so it lands on your lower chest.','Hook your legs in, then unhook the bar with a twist.','Lower under control to your lower chest.','Press up and re-hook the bar when done.'],
+  avoid:['A steep decline.','Bench in the wrong spot for the bar path.','Rushing up off the bench at the end.']},
  {id:'db-fly',name:'Dumbbell fly',equip:'Dumbbells + bench',level:'Beginner',sets:'3 × 10–15',rest:'60–90 s',p:['chest'],s:['front-delt'],grip:'z',dur:3.6,cam:[16,34],dist:4.4,ty:.62,
   mode:'fixed',root:[0,.51,0],props:['flat'],base:{bp:-90,tf:0,k:90,ak:0,f:90,tw:-90},
   keys:[{t:0,h:10,e:14,act:.4,ph:'Open'},{t:.5,h:86,e:22,act:1,ph:'Stretch'},{t:.58,h:86,e:22,act:1,ph:'Hug together'},{t:1,h:10,e:14,act:.4}],
@@ -850,7 +885,7 @@ const EX=[
 /* mechanics, equipment type and sub-muscle focus */
 const META={
  'lat-raise':['I','free'],'front-raise':['I','free'],'db-press':['C','free'],'arnold':['C','free'],'rev-fly':['I','free',['traps-mid']],'face-pull':['C','machine',['traps-mid']],
- 'bench':['C','free',['chest-mid','chest-lower']],'pushup':['C','body',['chest-mid']],'incline':['C','free',['chest-upper']],'db-fly':['I','free',['chest-mid']],'dips':['C','body',['chest-lower','triceps-lateral']],
+ 'bench':['C','free',['chest-mid','chest-lower']],'db-bench':['C','free',['chest-mid']],'incline-bench':['C','free',['chest-upper']],'decline-bench':['C','free',['chest-lower']],'decline-db':['C','free',['chest-lower']],'smith-bench':['C','machine',['chest-mid']],'smith-incline':['C','machine',['chest-upper']],'smith-decline':['C','machine',['chest-lower']],'pushup':['C','body',['chest-mid']],'incline':['C','free',['chest-upper']],'db-fly':['I','free',['chest-mid']],'dips':['C','body',['chest-lower','triceps-lateral']],
  'pullup':['C','body'],'pulldown':['C','machine'],'cable-row':['C','machine',['traps-mid']],'bb-row':['C','free',['traps-mid']],'shrug':['I','free',['traps-upper']],'back-ext':['I','body'],'superman':['I','body'],
  'rdl':['C','free',['semis','biceps-femoris','glute-max']],'curl':['I','free'],'hammer':['I','free',['brachialis','brachioradialis']],'rev-curl':['I','free',['brachioradialis','forearm-extensors']],
  'dead-hang':['I','body',['forearm-flexors']],'pushdown':['I','machine',['triceps-lateral','triceps-medial']],'oh-ext':['I','free',['triceps-long']],
@@ -1290,7 +1325,7 @@ function pickerUI(){if(PS.newex){const d=PS.newex;return `<div class="addf"><h4>
   <label>Main muscle<select id="nxM">${Object.keys(MUS).map(k=>`<option value="${k}" ${d.m===k?'selected':''}>${MUS[k].name}</option>`).join('')}</select></label>
   <label>Type<select id="nxT">${CTYPE.map(([k,l])=>`<option value="${k}" ${d.type===k?'selected':''}>${l}</option>`).join('')}</select></label></div>
   <div class="row"><button type="button" data-bnewx="1">Cancel</button><button type="button" class="pri" data-bnewsave="1">Add exercise</button></div></div>`}
-  return `<div class="addf bpick"><div class="fsearch" style="margin:0 0 8px"><input id="bQ" type="search" placeholder="Search 81 exercises…" autocomplete="off" value="${esc(PS.q||'')}" aria-label="Search exercises"><button type="button" class="ghost" data-bpickx="1" style="background:var(--bg);color:var(--ink)">Done</button></div>
+  return `<div class="addf bpick"><div class="fsearch" style="margin:0 0 8px"><input id="bQ" type="search" placeholder="Search ${EX.length} exercises…" autocomplete="off" value="${esc(PS.q||'')}" aria-label="Search exercises"><button type="button" class="ghost" data-bpickx="1" style="background:var(--bg);color:var(--ink)">Done</button></div>
   <div class="filt" role="group" aria-label="Muscle">${Object.keys(MUS).map(k=>`<button type="button" data-bpm="${k}" aria-pressed="${PS.pm===k}">${MUS[k].short}</button>`).join('')}</div>
   <div id="bRes">${bResults()}</div><button type="button" class="linkb" data-bnewex="1">+ Create your own exercise</button></div>`}
 function builderView(){const d=PS.edit;
@@ -1434,7 +1469,7 @@ function renderProfile(){const P=LOG.prof,since=addDays(today(),-6),wk=new Set(L
    <li>${inst==='yes'?'<button type="button" data-install="1">Install app on this phone<span>Add to home screen ›</span></button>':`<div>Install app<span>${inst==='installed'?'Installed':'Use Chrome ⋮ menu → Install app'}</span></div>`}</li></ul>
   <h3>Backup</h3><p class="fine" style="margin:0 0 8px">Everything is stored only on this phone. Export a backup now and then; import it on a new phone.</p>
   <ul class="prow"><li><button type="button" data-export="1">Export backup<span>Downloads a .json file ›</span></button></li><li><label>Import backup<span>Choose file ›</span><input type="file" id="imp" accept=".json,application/json"></label></li></ul>
-  <p class="fine">Workout Muscle Map · version 11 · works offline. Food data: Indian Nutrient Databank (INDB) and Open Food Facts. Training guidance: ACSM 2026 resistance-training position stand.</p>`}
+  <p class="fine">Workout Muscle Map · version 12 · works offline. Food data: Indian Nutrient Databank (INDB) and Open Food Facts. Training guidance: ACSM 2026 resistance-training position stand.</p>`}
 const P0=()=>LOG.plan&&PLM[LOG.plan.id]?LOG.plan:null;
 function setView(v){if(S.ex)stopEx(true);S.view=v;if(v==='plans'){PS.open=null;PS.browse=false}renderPanel();if(window.__onView)window.__onView();
   if(innerWidth<900)scrollTo({top:0});else if(v!=='muscle')panel.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -1617,6 +1652,7 @@ function makeBar(len,plates){const g=new THREE.Group();seg3(g,[-len/2,0,0],[len/
   g.visible=false;scene.add(g);return g}
 const BB=makeBar(1.6,true),LB=makeBar(1.05,false);
 const PROPS={};
+function smithRails(g,z){[-.78,.78].forEach(x=>{seg3(g,[x,0,z],[x,2.15,z],.035,propM);box(g,propM,[.12,.03,.6],[x,.015,z]);[.55,.95,1.35].forEach(y=>box(g,propM,[.06,.04,.08],[x*.97,y,z+.05]))});seg3(g,[-.78,2.15,z],[.78,2.15,z],.03,propM)}
 const BUILD={
   flat:g=>{box(g,padM,[.3,.08,1.15],[0,.37,-.47]);box(g,propM,[.06,.33,.06],[0,.165,-.95]);box(g,propM,[.06,.33,.06],[0,.165,.02]);box(g,propM,[.42,.03,.07],[0,.015,-.95]);box(g,propM,[.42,.03,.07],[0,.015,.02]);
     seg3(g,[-.55,0,-.62],[-.55,1.05,-.62],.025,propM);seg3(g,[.55,0,-.62],[.55,1.05,-.62],.025,propM)},
@@ -1626,6 +1662,10 @@ const BUILD={
   mat:g=>{const m=box(g,new THREE.MeshStandardMaterial({color:0x2f5d62,roughness:.9}),[.7,.012,1.9],[0,.006,0])},
   pullbar:g=>{seg3(g,[-.78,BAR_Y,0],[.78,BAR_Y,0],.016,metalM);[-.78,.78].forEach(x=>{seg3(g,[x,0,0],[x,BAR_Y+.04,0],.03,propM);box(g,propM,[.08,.03,.6],[x,.015,0])})},
   dip:g=>{[-.27,.27].forEach(x=>{seg3(g,[x,1.35,-.38],[x,1.35,.32],.02,metalM);seg3(g,[x,0,-.36],[x,1.35,-.36],.028,propM);seg3(g,[x,0,.3],[x,1.35,.3],.028,propM)})},
+  decline:g=>{const T=-18*D;box(g,padM,[.3,.08,1.1],[0,.46-.52*Math.sin(18*D),-.5*Math.cos(18*D)],T);box(g,padM,[.3,.07,.2],[0,.47,.02]);box(g,padM,[.3,.07,.44],[0,.6,.26],-32*D);
+    seg3(g,[0,0,-.85],[0,.22,-.85],.03,propM);box(g,propM,[.42,.03,.07],[0,.015,-.85]);seg3(g,[0,0,.1],[0,.42,.1],.035,propM);box(g,propM,[.42,.03,.07],[0,.015,.1]);
+    seg3(g,[0,.03,.1],[0,.5,.62],.03,propM);[[.66,.47]].forEach(([z,y])=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.34,18),padM);r.rotation.z=Math.PI/2;r.position.set(0,y,z);g.add(r)})},
+  smith:g=>smithRails(g,-.5),smithI:g=>smithRails(g,-.295),smithD:g=>smithRails(g,-.538),
   rack:g=>{[-.62,.62].forEach(x=>{seg3(g,[x,0,-.25],[x,1.9,-.25],.03,propM);box(g,propM,[.1,.03,.5],[x,.015,-.25])});seg3(g,[-.62,1.9,-.25],[.62,1.9,-.25],.025,propM)},
   legpress:g=>{box(g,padM,[.36,.07,.4],[0,.33,.02]);box(g,padM,[.36,.85,.07],[0,.6,-.36],-60*D);seg3(g,[0,.3,0],[0,.02,0],.04,propM);
     [-.3,.3].forEach(x=>seg3(g,[x,.6,.26],[x,1.5,1.16],.025,metalM));box(g,propM,[.9,.03,1.6],[0,.015,.3])},
@@ -1739,8 +1779,9 @@ function equip(e){
     else{PV.set(...c.p);if(c.type==='bar')rope(ropes[0],LB.position.clone(),PV);else if(c.type==='ankle'){LEG[-1].an.getWorldPosition(CP);rope(ropes[0],CP.clone(),PV)}else[1,-1].forEach((s,i)=>rope(ropes[i],gp(s,new THREE.Vector3()),PV))}}
 }
 const sm=x=>x*x*(3-2*x);
-function sample(e,t){const u=(t%e.dur)/e.dur,k=e.keys;let i=0;while(i<k.length-2&&u>=k[i+1].t)i++;
-  const a=k[i],b=k[i+1],w=sm(Math.min(1,Math.max(0,(u-a.t)/(b.t-a.t)))),p={};
+function sample(e,t){let u=(t%e.dur)/e.dur,lin=false;const k=e.keys;if(e.warp)for(const [A,B] of e.warp)if(u>=A&&u<=B){u=A+(B-A)*sm((u-A)/(B-A));lin=true;break}
+  let i=0;while(i<k.length-2&&u>=k[i+1].t)i++;
+  const a=k[i],b=k[i+1],r=Math.min(1,Math.max(0,(u-a.t)/(b.t-a.t))),w=lin?r:sm(r),p={};
   for(const n in BASE){const A=a[n]??e.base?.[n]??BASE[n],B=b[n]??e.base?.[n]??BASE[n];p[n]=A+(B-A)*w}
   p.act=a.act+(b.act-a.act)*w;p.ph=a.ph;p.rep=Math.floor(t/e.dur)+1;return p}
 
@@ -1831,7 +1872,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;let p;const 
   pose(p,A);place(p,A);equip(A);shadow.position.set(root.position.x,.002,root.position.z);
   paint(now,p);stepFly(dt);ctl.update();R.render(scene,cam);drawCall();
   requestAnimationFrame(frame)}
-if(location.search.includes('debug'))window.__mm={start:id=>startEx(EXM[id]),seekFrac:f=>{S.t=f*S.ex.dur;S.playing=false},ids:EX.map(e=>e.id),snap:()=>{fly=null;const e=S.ex;if(e){const sp=new THREE.Spherical(e.dist||4.5,(90-e.cam[1])*D,e.cam[0]*D);ctl.target.set(0,e.ty??.98,0);cam.position.copy(ctl.target).add(v1.setFromSpherical(sp))}},bar:()=>{const e=S.ex,o=new THREE.Vector3();if(!e||!barPt(e,o))return null;const a=new THREE.Vector3(),b=new THREE.Vector3();LEG[1].an.getWorldPosition(a);LEG[-1].an.getWorldPosition(b);return{bar:+o.z.toFixed(3),mid:+((a.z+b.z)/2+.05).toFixed(3),barY:+o.y.toFixed(3)}}};
+if(location.search.includes('debug'))window.__mm={ex:id=>EXM[id],start:id=>startEx(EXM[id]),seekFrac:f=>{S.t=f*S.ex.dur;S.playing=false},ids:EX.map(e=>e.id),snap:()=>{fly=null;const e=S.ex;if(e){const sp=new THREE.Spherical(e.dist||4.5,(90-e.cam[1])*D,e.cam[0]*D);ctl.target.set(0,e.ty??.98,0);cam.position.copy(ctl.target).add(v1.setFromSpherical(sp))}},bar:()=>{const e=S.ex,o=new THREE.Vector3();if(!e||!barPt(e,o))return null;const a=new THREE.Vector3(),b=new THREE.Vector3();LEG[1].an.getWorldPosition(a);LEG[-1].an.getWorldPosition(b);return{bar:+o.z.toFixed(3),mid:+((a.z+b.z)/2+.05).toFixed(3),barY:+o.y.toFixed(3)}}};
 $('#msg').hidden=true;
 selectMus(S.mus,true);
 requestAnimationFrame(frame);
